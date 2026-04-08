@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pre-Class E-Book — DOPE for Hypoxemia in Intubated Patients</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f6f8fb;--card:#fff;--card-alt:#f0f4f9;
+--navy:#0c2340;--teal:#0097a7;--teal-light:#e0f7fa;--teal-dark:#00695c;
+--blue:#1565c0;--blue-light:#e3f2fd;
+--red:#d32f2f;--red-light:#ffebee;
+--gold:#f9a825;--gold-light:#fff8e1;
+--green:#2e7d32;--green-light:#e8f5e9;
+--purple:#6a1b9a;--purple-light:#f3e5f5;
+--text:#1a2a3a;--text-mid:#455a64;--text-light:#78909c;
+--border:#e0e6ed;--shadow:0 2px 12px rgba(0,0,0,.06);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;font-weight:700;line-height:1.3;color:var(--navy)}
+
+/* PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:200;transition:width .15s}
+
+/* NAV */
+.topnav{position:fixed;top:3px;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;gap:12px;overflow-x:auto}
+.topnav .brand{font-family:'Sora';font-weight:800;color:var(--teal);font-size:14px;white-space:nowrap;flex-shrink:0}
+.topnav a{color:var(--text-light);text-decoration:none;font-size:13px;white-space:nowrap;padding:5px 12px;border-radius:16px;transition:.2s}
+.topnav a:hover{color:var(--teal);background:var(--teal-light)}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+
+/* HERO */
+.hero{padding:100px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,151,167,.08) 0%,transparent 70%);pointer-events:none}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;background:var(--teal-light);color:var(--teal-dark);font-size:13px;font-weight:600;padding:6px 16px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:12px;background:linear-gradient(135deg,var(--navy),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{font-size:1.05rem;color:var(--text-mid);max-width:560px;margin:0 auto 28px}
+.hero-meta{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-light)}
+.hero-meta span{display:flex;align-items:center;gap:4px}
+
+/* SECTION */
+.section{padding:56px 0}
+.section-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px}
+.section-label.teal{color:var(--teal)}
+.section-label.red{color:var(--red)}
+.section-label.blue{color:var(--blue)}
+.section-label.green{color:var(--green)}
+.section-label.purple{color:var(--purple)}
+.section-label.gold{color:var(--gold)}
+.section h2{font-size:clamp(1.4rem,3.5vw,1.9rem);margin-bottom:20px}
+.section p.intro{color:var(--text-mid);font-size:15px;margin-bottom:20px;line-height:1.9}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card.accent-top::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.card.accent-teal::before{background:linear-gradient(90deg,var(--teal),#4dd0e1)}
+.card.accent-red::before{background:linear-gradient(90deg,var(--red),#ef5350)}
+.card.accent-blue::before{background:linear-gradient(90deg,var(--blue),#42a5f5)}
+.card.accent-green::before{background:linear-gradient(90deg,var(--green),#66bb6a)}
+.card.accent-gold::before{background:linear-gradient(90deg,var(--gold),#ffca28)}
+.card.accent-purple::before{background:linear-gradient(90deg,var(--purple),#ab47bc)}
+.card h3{font-size:1.1rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card p{color:var(--text-mid);font-size:14.5px}
+.card ul,.card ol{padding-left:20px;margin-top:6px}
+.card li{color:var(--text-mid);font-size:14.5px;margin-bottom:5px}
+
+/* HIGHLIGHT BOXES */
+.highlight{border-radius:12px;padding:20px 22px;margin:16px 0;font-size:14.5px}
+.highlight.teal{background:var(--teal-light);border-left:4px solid var(--teal);color:var(--teal-dark)}
+.highlight.red{background:var(--red-light);border-left:4px solid var(--red);color:#b71c1c}
+.highlight.gold{background:var(--gold-light);border-left:4px solid var(--gold);color:#e65100}
+.highlight.green{background:var(--green-light);border-left:4px solid var(--green);color:var(--green)}
+.highlight.blue{background:var(--blue-light);border-left:4px solid var(--blue);color:#0d47a1}
+.highlight.purple{background:var(--purple-light);border-left:4px solid var(--purple);color:var(--purple)}
+
+/* DOPE BIG GRID */
+.dope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:24px 0}
+.dope-card{border-radius:14px;padding:22px 18px;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow);transition:.25s}
+.dope-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.dope-card .icon{font-size:2rem;margin-bottom:6px}
+.dope-card .letter{font-family:'Sora';font-size:2.4rem;font-weight:800;line-height:1}
+.dope-card .name{font-family:'Sora';font-weight:700;font-size:14px;margin:4px 0 6px}
+.dope-card .detail{font-size:13px;color:var(--text-mid);line-height:1.6}
+.dope-card:nth-child(1){background:var(--red-light)}.dope-card:nth-child(1) .letter{color:var(--red)}
+.dope-card:nth-child(2){background:var(--gold-light)}.dope-card:nth-child(2) .letter{color:#e65100}
+.dope-card:nth-child(3){background:var(--blue-light)}.dope-card:nth-child(3) .letter{color:var(--blue)}
+.dope-card:nth-child(4){background:var(--purple-light)}.dope-card:nth-child(4) .letter{color:var(--purple)}
+
+/* SVG ILLUSTRATIONS */
+.illust{display:flex;justify-content:center;margin:28px 0}
+.illust svg{max-width:100%;height:auto}
+
+/* STEP CARDS */
+.step-flow{display:flex;flex-direction:column;gap:0;margin:20px 0;position:relative}
+.step-flow::before{content:'';position:absolute;left:22px;top:28px;bottom:28px;width:2px;background:linear-gradient(to bottom,var(--teal),var(--blue),var(--green))}
+.step{display:flex;gap:16px;padding:14px 0;position:relative}
+.step-num{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:16px;flex-shrink:0;z-index:1;border:3px solid var(--bg)}
+.step-num.teal{background:var(--teal-light);color:var(--teal)}
+.step-num.blue{background:var(--blue-light);color:var(--blue)}
+.step-num.green{background:var(--green-light);color:var(--green)}
+.step-body h4{font-size:15px;margin-bottom:2px}
+.step-body p{font-size:13.5px;color:var(--text-mid)}
+
+/* TABLE */
+.clean-table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.clean-table th{text-align:left;padding:10px 12px;background:var(--card-alt);font-weight:600;color:var(--navy);border-bottom:2px solid var(--border)}
+.clean-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text-mid)}
+.clean-table tr:last-child td{border-bottom:none}
+
+/* QUIZ */
+.quiz-box{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:24px;margin:20px 0}
+.quiz-box h3{color:var(--teal);margin-bottom:12px}
+.quiz-q{margin-bottom:16px}
+.quiz-q p{font-weight:600;color:var(--text);margin-bottom:8px;font-size:14.5px}
+.quiz-opt{display:block;padding:10px 14px;margin:4px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:14px;color:var(--text-mid);transition:.15s;background:var(--card)}
+.quiz-opt:hover{border-color:var(--teal);background:var(--teal-light)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-light);color:var(--green);font-weight:600}
+.quiz-opt.wrong{border-color:var(--red);background:var(--red-light);color:var(--red)}
+.quiz-opt.disabled{pointer-events:none;opacity:.7}
+.quiz-explain{display:none;margin-top:8px;padding:10px 14px;background:var(--green-light);border-radius:8px;font-size:13px;color:var(--green)}
+
+/* ACCORDION */
+.accordion{margin:16px 0}
+.acc-item{border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.acc-header{padding:14px 18px;cursor:pointer;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;background:var(--card);transition:.15s}
+.acc-header:hover{background:var(--card-alt)}
+.acc-header::after{content:'▸';transition:.2s;color:var(--text-light)}
+.acc-item.open .acc-header::after{transform:rotate(90deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease;background:var(--card-alt)}
+.acc-item.open .acc-body{max-height:600px}
+.acc-body-inner{padding:14px 18px;font-size:14px;color:var(--text-mid);line-height:1.8}
+
+/* TOC */
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:20px 0}
+.toc-link{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px;transition:.15s;box-shadow:var(--shadow)}
+.toc-link:hover{border-color:var(--teal);background:var(--teal-light)}
+.toc-n{font-family:'Sora';font-weight:800;color:var(--teal);font-size:1rem;width:26px}
+
+/* FOOTER */
+.footer{text-align:center;padding:40px 20px;color:var(--text-light);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+
+@media(max-width:600px){
+.dope-grid{grid-template-columns:1fr 1fr}
+.toc-grid{grid-template-columns:1fr}
+.topnav{padding:6px 12px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar" style="width:0%"></div>
+
+<!-- NAV -->
+<nav class="topnav">
+  <span class="brand">📘 DOPE Pre-Class</span>
+  <a href="#intro">บทนำ</a>
+  <a href="#dope">DOPE</a>
+  <a href="#airway">Airway</a>
+  <a href="#ett-care">ETT Care</a>
+  <a href="#suction">Suction</a>
+  <a href="#bvm">BVM</a>
+  <a href="#sbar">SBAR</a>
+  <a href="#quiz">Self-Check</a>
+</nav>
+
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-chip">📖 Pre-Simulation Reading</div>
+  <h1>DOPE Approach to Hypoxemia in Intubated Patients</h1>
+  <p class="sub">คู่มือเตรียมความพร้อมก่อนเข้าห้อง Simulation<br>สำหรับพยาบาล Ward และ ICU</p>
+  <div class="hero-meta">
+    <span>🏥 BDMS Simulation Center</span>
+    <span>⏱ อ่าน ~15 นาที</span>
+    <span>📅 2025</span>
+  </div>
+</section>
+
+<!-- TOC -->
+<section class="section" id="intro">
+  <div class="section-label teal">📑 สารบัญ</div>
+  <h2>เนื้อหาในคู่มือนี้</h2>
+  <div class="toc-grid">
+    <a class="toc-link" href="#objectives"><span class="toc-n">01</span>วัตถุประสงค์การเรียนรู้</a>
+    <a class="toc-link" href="#dope"><span class="toc-n">02</span>DOPE Framework</a>
+    <a class="toc-link" href="#airway"><span class="toc-n">03</span>Airway Assessment</a>
+    <a class="toc-link" href="#ett-care"><span class="toc-n">04</span>ETT Care Essentials</a>
+    <a class="toc-link" href="#suction"><span class="toc-n">05</span>Suction Technique</a>
+    <a class="toc-link" href="#bvm"><span class="toc-n">06</span>Manual Ventilation</a>
+    <a class="toc-link" href="#sbar"><span class="toc-n">07</span>SBAR Communication</a>
+    <a class="toc-link" href="#quiz"><span class="toc-n">08</span>Self-Check Quiz</a>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="section" id="objectives">
+  <div class="section-label teal">🎯 บทที่ 1</div>
+  <h2>วัตถุประสงค์การเรียนรู้</h2>
+  <p class="intro">เมื่อจบ Simulation session นี้แล้ว ผู้เรียนจะสามารถ:</p>
+  <div class="card accent-top accent-teal">
+    <ol>
+      <li><strong>Recognize</strong> ภาวะ hypoxemia ในผู้ป่วยใส่ ETT และทำ <strong>DOPE assessment</strong> อย่างเป็นระบบภายใน 2 นาที</li>
+      <li><strong>ปฏิบัติ ETT care</strong> ได้ถูกต้อง — ตรวจสอบ tube depth, fixation, oral suction, endotracheal suction, positioning, cuff/leak check</li>
+      <li><strong>เริ่มต้นจัดการ airway & breathing</strong> ได้เหมาะสม — oxygen escalation, manual ventilation เมื่อจำเป็น, monitoring, call for help เร็ว</li>
+      <li><strong>สื่อสาร</strong>ด้วย SBAR อย่างกระชับ พร้อม escalation ไปยัง RT / แพทย์อย่างทันเวลา</li>
+    </ol>
+  </div>
+  <div class="highlight teal">
+    💡 <strong>หมายเหตุ:</strong> ใน Simulation นี้ ไม่ได้คาดหวังให้ผู้เรียนทำหัตถการขั้นสูง เช่น intubation ด้วยตนเอง — เน้นที่การ recognize ปัญหา, จัดการเบื้องต้น, และ escalate อย่างเหมาะสม
+  </div>
+</section>
+
+<!-- DOPE FRAMEWORK -->
+<section class="section" id="dope">
+  <div class="section-label red">🔤 บทที่ 2</div>
+  <h2>DOPE Framework</h2>
+  <p class="intro">เมื่อผู้ป่วยใส่ท่อช่วยหายใจ (ETT) มีภาวะ desaturation หรือ ventilation แย่ลงอย่างเฉียบพลัน ให้นึกถึง <strong>DOPE</strong> เป็นแนวทางค้นหาสาเหตุอย่างเป็นระบบ แทนการเดาสุ่ม</p>
+
+  <div class="dope-grid">
+    <div class="dope-card">
+      <div class="icon">🔄</div>
+      <div class="letter">D</div>
+      <div class="name">Displacement</div>
+      <div class="detail">ท่อเลื่อนตำแหน่ง หลุด หรือเข้า bronchus ข้างเดียว</div>
+    </div>
+    <div class="dope-card">
+      <div class="icon">🚫</div>
+      <div class="letter">O</div>
+      <div class="name">Obstruction</div>
+      <div class="detail">ท่ออุดตันจากเสมหะ, mucus plug, blood clot, หรือ kinking</div>
+    </div>
+    <div class="dope-card">
+      <div class="icon">💨</div>
+      <div class="letter">P</div>
+      <div class="name">Pneumothorax</div>
+      <div class="detail">ลมรั่วในช่องเยื่อหุ้มปอด — อาจเป็น tension</div>
+    </div>
+    <div class="dope-card">
+      <div class="icon">⚙️</div>
+      <div class="letter">E</div>
+      <div class="name">Equipment</div>
+      <div class="detail">Ventilator ขัดข้อง, circuit หลุด, O₂ supply หมด</div>
+    </div>
+  </div>
+
+  <!-- DOPE DECISION DIAGRAM -->
+  <div class="illust">
+    <svg viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Title -->
+      <text x="340" y="24" text-anchor="middle" fill="#0c2340" font-size="14" font-family="Sora" font-weight="700">DOPE Systematic Approach — Decision Flow</text>
+      <!-- Trigger box -->
+      <rect x="220" y="40" width="240" height="44" rx="22" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="340" y="67" text-anchor="middle" fill="#1565c0" font-size="13" font-family="Sora" font-weight="700">ผู้ป่วย ETT + Sudden Desaturation</text>
+      <!-- Arrow down -->
+      <line x1="340" y1="84" x2="340" y2="110" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arw)"/>
+      <!-- First action -->
+      <rect x="200" y="110" width="280" height="36" rx="8" fill="#e0f7fa" stroke="#0097a7" stroke-width="1.5"/>
+      <text x="340" y="133" text-anchor="middle" fill="#00695c" font-size="12" font-family="Sarabun" font-weight="600">100% O₂ + Call for Help + เริ่มประเมิน DOPE</text>
+      <line x1="340" y1="146" x2="340" y2="172" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arw)"/>
+      <!-- Branch -->
+      <line x1="340" y1="172" x2="100" y2="200" stroke="#90a4ae" stroke-width="1"/>
+      <line x1="340" y1="172" x2="270" y2="200" stroke="#90a4ae" stroke-width="1"/>
+      <line x1="340" y1="172" x2="410" y2="200" stroke="#90a4ae" stroke-width="1"/>
+      <line x1="340" y1="172" x2="580" y2="200" stroke="#90a4ae" stroke-width="1"/>
+      <!-- D box -->
+      <rect x="30" y="200" width="140" height="90" rx="10" fill="#ffebee" stroke="#d32f2f" stroke-width="1.5"/>
+      <text x="100" y="224" text-anchor="middle" fill="#d32f2f" font-size="22" font-family="Sora" font-weight="800">D</text>
+      <text x="100" y="242" text-anchor="middle" fill="#b71c1c" font-size="11" font-family="Sora" font-weight="600">Displacement</text>
+      <text x="100" y="258" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ ตรวจ depth marker</text>
+      <text x="100" y="272" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ chest rise สมมาตร?</text>
+      <text x="100" y="286" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ air leak / cuff check</text>
+      <!-- O box -->
+      <rect x="200" y="200" width="140" height="90" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+      <text x="270" y="224" text-anchor="middle" fill="#e65100" font-size="22" font-family="Sora" font-weight="800">O</text>
+      <text x="270" y="242" text-anchor="middle" fill="#e65100" font-size="11" font-family="Sora" font-weight="600">Obstruction</text>
+      <text x="270" y="258" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ high PIP alarm?</text>
+      <text x="270" y="272" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ suction catheter ผ่าน?</text>
+      <text x="270" y="286" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ kinking / biting?</text>
+      <!-- P box -->
+      <rect x="370" y="200" width="140" height="90" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="440" y="224" text-anchor="middle" fill="#1565c0" font-size="22" font-family="Sora" font-weight="800">P</text>
+      <text x="440" y="242" text-anchor="middle" fill="#0d47a1" font-size="11" font-family="Sora" font-weight="600">Pneumothorax</text>
+      <text x="440" y="258" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ breath sounds ข้างเดียว?</text>
+      <text x="440" y="272" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ tracheal deviation?</text>
+      <text x="440" y="286" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ subcutaneous emph.?</text>
+      <!-- E box -->
+      <rect x="540" y="200" width="140" height="90" rx="10" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+      <text x="610" y="224" text-anchor="middle" fill="#6a1b9a" font-size="22" font-family="Sora" font-weight="800">E</text>
+      <text x="610" y="242" text-anchor="middle" fill="#6a1b9a" font-size="11" font-family="Sora" font-weight="600">Equipment</text>
+      <text x="610" y="258" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ circuit connected?</text>
+      <text x="610" y="272" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ vent settings ถูก?</text>
+      <text x="610" y="286" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">✓ O₂ supply OK?</text>
+      <!-- Bottom -->
+      <line x1="100" y1="290" x2="100" y2="320" stroke="#90a4ae" stroke-width="1" marker-end="url(#arw)"/>
+      <line x1="270" y1="290" x2="270" y2="320" stroke="#90a4ae" stroke-width="1" marker-end="url(#arw)"/>
+      <line x1="440" y1="290" x2="440" y2="320" stroke="#90a4ae" stroke-width="1" marker-end="url(#arw)"/>
+      <line x1="610" y1="290" x2="610" y2="320" stroke="#90a4ae" stroke-width="1" marker-end="url(#arw)"/>
+      <!-- Common actions -->
+      <rect x="60" y="320" width="560" height="36" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="340" y="343" text-anchor="middle" fill="#2e7d32" font-size="12" font-family="Sarabun" font-weight="600">🔁 Reassess หลังทุก Intervention → SBAR → Escalate ตามความเหมาะสม</text>
+      <defs><marker id="arw" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6Z" fill="#90a4ae"/></marker></defs>
+    </svg>
+  </div>
+
+  <div class="highlight gold">
+    ⚡ <strong>จำไว้:</strong> DOPE ไม่ใช่การเลือกทำแค่ข้อเดียว — ต้องพิจารณาทุกตัวอักษรอย่างเป็นระบบ เริ่มจากสาเหตุที่พบบ่อยที่สุดก่อน
+  </div>
+</section>
+
+<!-- AIRWAY ASSESSMENT -->
+<section class="section" id="airway">
+  <div class="section-label blue">🫁 บทที่ 3</div>
+  <h2>Airway Assessment ในผู้ป่วยใส่ ETT</h2>
+  <p class="intro">เมื่อรับผู้ป่วยที่ใส่ท่อช่วยหายใจ หรือเมื่อมี desaturation สิ่งแรกคือการประเมิน airway อย่างเป็นระบบ:</p>
+
+  <div class="step-flow">
+    <div class="step">
+      <div class="step-num teal">1</div>
+      <div class="step-body">
+        <h4>PPE & Scene Safety</h4>
+        <p>สวม PPE ตามมาตรฐาน ยืนยันความปลอดภัยของสิ่งแวดล้อม</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num teal">2</div>
+      <div class="step-body">
+        <h4>ABC Approach</h4>
+        <p>เริ่มจาก Airway → Breathing → Circulation ตามลำดับ ไม่ข้ามขั้นตอน</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num blue">3</div>
+      <div class="step-body">
+        <h4>ETT Verification</h4>
+        <p>ตรวจสอบ: <strong>size</strong> ของท่อ, <strong>depth marking</strong> ที่ริมฝีปาก, <strong>fixation</strong> แน่นหนา?, <strong>chest rise</strong> สมมาตร?</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num blue">4</div>
+      <div class="step-body">
+        <h4>Monitoring Check</h4>
+        <p>SpO₂ waveform, ETCO₂ (ถ้ามี), ventilator alarms, circuit connections ครบถ้วน?</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num blue">5</div>
+      <div class="step-body">
+        <h4>Auscultation</h4>
+        <p>ฟัง breath sounds ทั้ง 2 ข้าง + epigastrium — coarse crackles? diminished? absent?</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num green">6</div>
+      <div class="step-body">
+        <h4>Position & Optimize</h4>
+        <p>HOB 30–45°, optimize O₂ delivery, ประเมินความจำเป็น manual ventilation</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETT ANATOMY ILLUSTRATION -->
+  <div class="illust">
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+      <text x="300" y="20" text-anchor="middle" fill="#0c2340" font-size="13" font-family="Sora" font-weight="700">ETT Position Anatomy — Key Landmarks</text>
+      <!-- Trachea -->
+      <path d="M250 40 Q250 30 260 30 L340 30 Q350 30 350 40 L350 230 Q350 240 340 240 L260 240 Q250 240 250 230Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="300" y="250" text-anchor="middle" fill="#1565c0" font-size="11" font-family="Sora" font-weight="600">Trachea</text>
+      <!-- Carina -->
+      <line x1="270" y1="220" x2="300" y2="230" stroke="#1565c0" stroke-width="2"/>
+      <line x1="330" y1="220" x2="300" y2="230" stroke="#1565c0" stroke-width="2"/>
+      <text x="300" y="218" text-anchor="middle" fill="#0d47a1" font-size="10" font-family="Sarabun" font-weight="600">Carina</text>
+      <!-- Vocal cords -->
+      <line x1="255" y1="60" x2="280" y2="55" stroke="#78909c" stroke-width="2"/>
+      <line x1="345" y1="60" x2="320" y2="55" stroke="#78909c" stroke-width="2"/>
+      <text x="300" y="50" text-anchor="middle" fill="#78909c" font-size="10" font-family="Sarabun">Vocal Cords</text>
+      <!-- ETT tube -->
+      <rect x="280" y="35" width="40" height="150" rx="6" fill="rgba(0,151,167,.2)" stroke="#0097a7" stroke-width="2"/>
+      <text x="300" y="115" text-anchor="middle" fill="#0097a7" font-size="11" font-family="Sora" font-weight="700">ETT</text>
+      <!-- Cuff -->
+      <ellipse cx="300" cy="170" rx="30" ry="10" fill="rgba(0,151,167,.15)" stroke="#0097a7" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="300" y="174" text-anchor="middle" fill="#0097a7" font-size="9" font-family="Sarabun">Cuff</text>
+      <!-- Ideal zone -->
+      <rect x="355" y="120" width="4" height="60" rx="2" fill="#2e7d32"/>
+      <text x="370" y="140" fill="#2e7d32" font-size="10" font-family="Sarabun" font-weight="600">Ideal Zone</text>
+      <text x="370" y="154" fill="#78909c" font-size="9" font-family="Sarabun">3–5 cm above carina</text>
+      <text x="370" y="168" fill="#78909c" font-size="9" font-family="Sarabun">~21–23 cm at lip (male)</text>
+      <!-- Annotations -->
+      <!-- Lip line -->
+      <line x1="180" y1="40" x2="250" y2="40" stroke="#d32f2f" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="170" y="38" text-anchor="end" fill="#d32f2f" font-size="10" font-family="Sarabun" font-weight="600">Lip Line</text>
+      <text x="170" y="52" text-anchor="end" fill="#78909c" font-size="9" font-family="Sarabun">ตรวจ depth marking ที่นี่</text>
+      <!-- Fixation annotation -->
+      <rect x="60" y="75" width="120" height="50" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1"/>
+      <text x="120" y="93" text-anchor="middle" fill="#e65100" font-size="10" font-family="Sarabun" font-weight="600">⚠️ Fixation Check</text>
+      <text x="120" y="108" text-anchor="middle" fill="#78909c" font-size="9" font-family="Sarabun">tape เปียก/หลวม = เสี่ยง</text>
+      <text x="120" y="120" text-anchor="middle" fill="#78909c" font-size="9" font-family="Sarabun">tube displacement</text>
+      <line x1="180" y1="95" x2="250" y2="60" stroke="#f9a825" stroke-width="1" stroke-dasharray="3,2"/>
+      <!-- Secretion -->
+      <rect x="415" y="50" width="130" height="45" rx="8" fill="#ffebee" stroke="#d32f2f" stroke-width="1"/>
+      <text x="480" y="68" text-anchor="middle" fill="#d32f2f" font-size="10" font-family="Sarabun" font-weight="600">🔴 Obstruction Cues</text>
+      <text x="480" y="83" text-anchor="middle" fill="#78909c" font-size="9" font-family="Sarabun">thick secretion, high PIP,</text>
+      <text x="480" y="93" text-anchor="middle" fill="#78909c" font-size="9" font-family="Sarabun">poor chest rise</text>
+      <line x1="415" y1="75" x2="355" y2="100" stroke="#d32f2f" stroke-width="1" stroke-dasharray="3,2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ETT CARE -->
+<section class="section" id="ett-care">
+  <div class="section-label green">🔧 บทที่ 4</div>
+  <h2>ETT Care Essentials</h2>
+  <p class="intro">ETT care ไม่ใช่แค่การ suction — แต่รวมถึงการดูแลทุกองค์ประกอบของท่อช่วยหายใจ:</p>
+
+  <div class="card accent-top accent-green">
+    <h3>📋 องค์ประกอบของ ETT Care</h3>
+    <table class="clean-table">
+      <tr><th>Component</th><th>สิ่งที่ต้องตรวจ / ทำ</th></tr>
+      <tr><td><strong>Tube Depth</strong></td><td>บันทึกและตรวจสอบ depth marking ที่ริมฝีปากทุกเวร (ค่าปกติ: ชาย ~21–23 cm, หญิง ~19–21 cm ที่ lip)</td></tr>
+      <tr><td><strong>Fixation / Securement</strong></td><td>Tape หรือ holder ต้องแน่น ไม่เปียก ไม่หลวม — เปลี่ยนเมื่อจำเป็น โดยต้องมีคนจับท่อ</td></tr>
+      <tr><td><strong>Cuff Pressure</strong></td><td>วัดด้วย cuff manometer ทุก 8–12 ชม. เป้าหมาย 20–30 cmH₂O — cuff ตึงเกิน = mucosal injury, หย่อนเกิน = air leak / aspiration</td></tr>
+      <tr><td><strong>Oral Hygiene</strong></td><td>Oral care ทุก 4–6 ชม. ด้วย chlorhexidine (ตามนโยบาย), oral suction ก่อนทำ</td></tr>
+      <tr><td><strong>Positioning</strong></td><td>HOB 30–45° ตลอดเวลา (ลด VAP risk), หลีกเลี่ยงท่านอนราบ</td></tr>
+      <tr><td><strong>Suction Readiness</strong></td><td>เตรียม suction equipment พร้อมใช้ ข้างเตียง ตลอดเวลา</td></tr>
+    </table>
+  </div>
+
+  <div class="highlight red">
+    ⚠️ <strong>Red Flag:</strong> หาก tape เปียก/หลวม + มี air leak เพิ่มขึ้น + depth marking เปลี่ยน → นึกถึง <strong>Displacement</strong> ทันที!
+  </div>
+</section>
+
+<!-- SUCTION -->
+<section class="section" id="suction">
+  <div class="section-label gold">💧 บทที่ 5</div>
+  <h2>Suction Technique</h2>
+
+  <div class="card accent-top accent-gold">
+    <h3>🔸 Oral Suction vs. Endotracheal Suction</h3>
+    <table class="clean-table">
+      <tr><th></th><th>Oral Suction</th><th>Endotracheal Suction</th></tr>
+      <tr><td><strong>วัตถุประสงค์</strong></td><td>เอาสิ่งคัดหลั่งในปาก / pharynx</td><td>เอาเสมหะภายในท่อ ETT / trachea</td></tr>
+      <tr><td><strong>Technique</strong></td><td>Yankauer tip, ไม่ต้อง sterile</td><td>Suction catheter, <strong>sterile technique</strong></td></tr>
+      <tr><td><strong>ลำดับ</strong></td><td>ทำก่อน ET suction เสมอ</td><td>ทำหลัง oral suction</td></tr>
+      <tr><td><strong>Duration</strong></td><td>ตามความจำเป็น</td><td>ไม่เกิน 10–15 วินาทีต่อครั้ง</td></tr>
+      <tr><td><strong>Pre-oxygenation</strong></td><td>ไม่จำเป็น</td><td><strong>ให้ 100% O₂ ก่อนและหลัง</strong></td></tr>
+    </table>
+  </div>
+
+  <!-- Suction Steps -->
+  <div class="card accent-top accent-blue">
+    <h3>📝 ขั้นตอนการ Suction ETT (Open Suction System)</h3>
+    <ol>
+      <li><strong>Pre-oxygenate</strong> ด้วย 100% O₂ อย่างน้อย 30 วินาที</li>
+      <li><strong>เตรียม</strong> suction catheter (sterile), suction pressure ตั้ง 100–150 mmHg</li>
+      <li><strong>ใส่ catheter</strong> โดยไม่กด suction จนสุดระยะท่อ (ไม่เกิน ETT length)</li>
+      <li><strong>ถอย catheter</strong> ขึ้นพร้อม <strong>กด suction</strong> ด้วยการหมุนเบาๆ ใช้เวลาไม่เกิน 10–15 วินาที</li>
+      <li><strong>Re-oxygenate</strong> และ reconnect ventilator ทันที</li>
+      <li><strong>ประเมิน</strong>: ปริมาณ สี ลักษณะเสมหะ + SpO₂ + breath sounds หลัง suction</li>
+    </ol>
+  </div>
+
+  <div class="highlight green">
+    ✅ <strong>Reassess หลังทุกครั้ง:</strong> SpO₂ ดีขึ้น? chest rise ดีขึ้น? ventilator alarm หาย? → ถ้าไม่ดีขึ้น ให้คิดถึง D, P, E ต่อไป
+  </div>
+</section>
+
+<!-- BVM -->
+<section class="section" id="bvm">
+  <div class="section-label purple">💨 บทที่ 6</div>
+  <h2>Manual Ventilation ด้วย BVM</h2>
+  <p class="intro">เมื่อ ventilator ไม่สามารถให้ ventilation ที่เพียงพอ หรือต้องการ disconnect จาก vent เพื่อประเมินปัญหา — BVM คือเครื่องมือสำคัญ:</p>
+
+  <div class="card accent-top accent-purple">
+    <h3>🎯 เมื่อไหร่ควรใช้ BVM?</h3>
+    <ul>
+      <li>SpO₂ ลดลงต่อเนื่อง แม้เพิ่ม FiO₂ แล้ว</li>
+      <li>สงสัย ventilator malfunction → disconnect + BVM เพื่อทดสอบ</li>
+      <li>สงสัย obstruction → disconnect + BVM เพื่อ "feel" resistance</li>
+      <li>ระหว่างรอ reintubation / repositioning</li>
+    </ul>
+  </div>
+
+  <div class="card accent-top accent-teal">
+    <h3>📋 Technique สำคัญ</h3>
+    <ul>
+      <li>ต่อ BVM เข้ากับ ETT โดยตรง (ไม่ต้องใช้ mask)</li>
+      <li>ใช้ <strong>100% O₂</strong> ต่อกับ reservoir bag</li>
+      <li>บีบ bag ให้เห็น <strong>chest rise</strong> ชัดเจน — อย่าบีบแรง/เร็วเกินไป</li>
+      <li>Rate: ประมาณ 10–12 breaths/min สำหรับผู้ใหญ่</li>
+      <li>สังเกต: resistance สูง? → อาจเป็น obstruction หรือ pneumothorax</li>
+      <li>สังเกต: leak มาก? → อาจเป็น displacement หรือ cuff leak</li>
+    </ul>
+  </div>
+
+  <div class="highlight blue">
+    💡 <strong>Clinical Pearl:</strong> การบีบ BVM ให้ข้อมูลสำคัญ — ถ้า "บีบยาก" = airway resistance สูง (obstruction?), ถ้า "ลมรั่วมาก" = cuff leak / displacement
+  </div>
+</section>
+
+<!-- SBAR -->
+<section class="section" id="sbar">
+  <div class="section-label teal">📞 บทที่ 7</div>
+  <h2>SBAR Communication</h2>
+  <p class="intro">การสื่อสารที่ชัดเจนและกระชับเป็นหัวใจของการ escalation ที่มีประสิทธิภาพ ใช้ SBAR เป็นกรอบ:</p>
+
+  <!-- SBAR illustration -->
+  <div class="illust">
+    <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+      <!-- S -->
+      <rect x="20" y="20" width="260" height="60" rx="10" fill="#e0f7fa" stroke="#0097a7" stroke-width="1.5"/>
+      <text x="40" y="48" fill="#0097a7" font-size="24" font-family="Sora" font-weight="800">S</text>
+      <text x="65" y="42" fill="#00695c" font-size="11" font-family="Sora" font-weight="600">Situation</text>
+      <text x="65" y="58" fill="#78909c" font-size="10" font-family="Sarabun">"ผู้ป่วยใส่ ETT มี desaturation SpO₂ ลดลง"</text>
+      <text x="65" y="72" fill="#78909c" font-size="10" font-family="Sarabun">"ต้องการความช่วยเหลือเรื่อง airway"</text>
+      <!-- B -->
+      <rect x="320" y="20" width="260" height="60" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+      <text x="340" y="48" fill="#1565c0" font-size="24" font-family="Sora" font-weight="800">B</text>
+      <text x="365" y="42" fill="#0d47a1" font-size="11" font-family="Sora" font-weight="600">Background</text>
+      <text x="365" y="58" fill="#78909c" font-size="10" font-family="Sarabun">"Pneumonia, intubated ที่ ER, transfer มา ICU"</text>
+      <text x="365" y="72" fill="#78909c" font-size="10" font-family="Sarabun">"ETT 7.5 at 22cm, FiO₂ 0.60"</text>
+      <!-- A -->
+      <rect x="20" y="110" width="260" height="75" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+      <text x="40" y="142" fill="#e65100" font-size="24" font-family="Sora" font-weight="800">A</text>
+      <text x="65" y="132" fill="#e65100" font-size="11" font-family="Sora" font-weight="600">Assessment</text>
+      <text x="65" y="148" fill="#78909c" font-size="10" font-family="Sarabun">"สงสัย ETT obstruction / displacement"</text>
+      <text x="65" y="162" fill="#78909c" font-size="10" font-family="Sarabun">"ได้ suction แล้ว ได้ mucus plug แต่ SpO₂ ยังไม่ดีขึ้น"</text>
+      <text x="65" y="176" fill="#78909c" font-size="10" font-family="Sarabun">"tube depth เปลี่ยนจาก 22 → 18 cm"</text>
+      <!-- R -->
+      <rect x="320" y="110" width="260" height="75" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+      <text x="340" y="142" fill="#2e7d32" font-size="24" font-family="Sora" font-weight="800">R</text>
+      <text x="365" y="132" fill="#2e7d32" font-size="11" font-family="Sora" font-weight="600">Recommendation</text>
+      <text x="365" y="148" fill="#78909c" font-size="10" font-family="Sarabun">"ขอ RT / แพทย์มาประเมิน tube position"</text>
+      <text x="365" y="162" fill="#78909c" font-size="10" font-family="Sarabun">"เตรียม reintubation equipment พร้อมแล้ว"</text>
+      <text x="365" y="176" fill="#78909c" font-size="10" font-family="Sarabun">"กำลังให้ BVM + 100% O₂ อยู่"</text>
+      <!-- Arrows -->
+      <path d="M280 50 L320 50" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <path d="M150 80 L150 110" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <path d="M450 80 L450 110" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <path d="M280 150 L320 150" fill="none" stroke="#90a4ae" stroke-width="1.5" marker-end="url(#arw2)"/>
+      <!-- Call early box -->
+      <rect x="120" y="220" width="360" height="48" rx="12" fill="#ffebee" stroke="#d32f2f" stroke-width="2"/>
+      <text x="300" y="242" text-anchor="middle" fill="#d32f2f" font-size="13" font-family="Sora" font-weight="700">📞 Call for Help EARLY!</text>
+      <text x="300" y="258" text-anchor="middle" fill="#78909c" font-size="11" font-family="Sarabun">อย่ารอจน SpO₂ ต่ำมาก — เรียกช่วยเหลือตั้งแต่เริ่มสงสัยปัญหา</text>
+      <defs><marker id="arw2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6Z" fill="#90a4ae"/></marker></defs>
+    </svg>
+  </div>
+</section>
+
+<!-- VENTILATOR ALARMS QUICK REFERENCE -->
+<section class="section" id="alarms">
+  <div class="section-label red">🔔 Quick Reference</div>
+  <h2>Ventilator Alarms & DOPE</h2>
+  <p class="intro">Alarm ของ ventilator ให้เบาะแสสำคัญในการระบุสาเหตุของ desaturation:</p>
+
+  <div class="card accent-top accent-red">
+    <table class="clean-table">
+      <tr><th>Alarm</th><th>สิ่งที่พบ</th><th>DOPE ที่เกี่ยวข้อง</th></tr>
+      <tr><td><strong>High Pressure (PIP)</strong></td><td>ท่ออุดตัน, biting, bronchospasm, pneumothorax</td><td style="color:var(--red);font-weight:600">O / P</td></tr>
+      <tr><td><strong>Low Tidal Volume</strong></td><td>ท่อเลื่อน, cuff leak, circuit disconnect</td><td style="color:var(--red);font-weight:600">D / E</td></tr>
+      <tr><td><strong>Low Pressure / Disconnect</strong></td><td>สายหลุด, circuit leak</td><td style="color:var(--red);font-weight:600">E / D</td></tr>
+      <tr><td><strong>Apnea Alarm</strong></td><td>ไม่มี breath trigger — tube หลุด? sedation?</td><td style="color:var(--red);font-weight:600">D / E</td></tr>
+      <tr><td><strong>Low ETCO₂</strong></td><td>Tube ไม่อยู่ใน trachea หรือ low CO — poor perfusion</td><td style="color:var(--red);font-weight:600">D</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- SELF-CHECK QUIZ -->
+<section class="section" id="quiz">
+  <div class="section-label purple">✏️ Self-Check</div>
+  <h2>Self-Check Quiz</h2>
+  <p class="intro">ทดสอบความเข้าใจก่อนเข้าห้อง Simulation — กดเลือกคำตอบที่ถูกต้อง:</p>
+
+  <div class="quiz-box" id="q1">
+    <h3>Question 1</h3>
+    <div class="quiz-q">
+      <p>DOPE ใน "D" ย่อมาจากอะไร?</p>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q1',false)">Deterioration</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q1',true)">Displacement</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q1',false)">Desaturation</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q1',false)">Disconnection</div>
+      <div class="quiz-explain">✅ D = Displacement หมายถึงท่อช่วยหายใจเลื่อนตำแหน่ง เข้าลึกไป หรือหลุดออกมา ตรวจสอบ depth marking ที่ริมฝีปากเสมอ</div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="q2">
+    <h3>Question 2</h3>
+    <div class="quiz-q">
+      <p>เมื่อ ventilator ส่งสัญญาณ High Pressure Alarm + poor chest rise ควรนึกถึง DOPE ตัวใดเป็นอันดับแรก?</p>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q2',false)">D — Displacement</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q2',true)">O — Obstruction</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q2',false)">E — Equipment</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q2',false)">P — Pneumothorax (เป็นคำตอบที่เป็นไปได้แต่ไม่ใช่อันดับแรก)</div>
+      <div class="quiz-explain">✅ High PIP + poor chest rise → นึกถึง Obstruction ก่อน เช่น mucus plug, kinking อย่างไรก็ตาม Pneumothorax ก็ทำให้ PIP สูงได้เช่นกัน ต้องประเมินทั้ง 2</div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="q3">
+    <h3>Question 3</h3>
+    <div class="quiz-q">
+      <p>ข้อใดถูกต้องเกี่ยวกับ Endotracheal Suction?</p>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q3',false)">ไม่จำเป็นต้อง pre-oxygenate ก่อน suction</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q3',false)">ใช้เวลา suction ไม่เกิน 30 วินาที</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q3',true)">ต้อง pre-oxygenate ด้วย 100% O₂ และ suction ไม่เกิน 10–15 วินาที</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q3',false)">ใช้ Yankauer tip สำหรับ ET suction</div>
+      <div class="quiz-explain">✅ ET suction ต้อง pre-oxygenate ก่อนเสมอ ใช้ sterile catheter (ไม่ใช่ Yankauer) และ suction ไม่เกิน 10–15 วินาทีต่อครั้ง เพื่อป้องกัน hypoxia ระหว่าง suction</div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="q4">
+    <h3>Question 4</h3>
+    <div class="quiz-q">
+      <p>Cuff pressure ที่เหมาะสมสำหรับ ETT cuff คือเท่าใด?</p>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q4',false)">10–15 cmH₂O</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q4',true)">20–30 cmH₂O</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q4',false)">35–45 cmH₂O</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q4',false)">ยิ่งสูงยิ่งดี เพื่อป้องกัน aspiration</div>
+      <div class="quiz-explain">✅ เป้าหมาย cuff pressure คือ 20–30 cmH₂O — สูงเกินไปจะทำลาย tracheal mucosa, ต่ำเกินไปจะมี air leak และเสี่ยง aspiration</div>
+    </div>
+  </div>
+
+  <div class="quiz-box" id="q5">
+    <h3>Question 5</h3>
+    <div class="quiz-q">
+      <p>สิ่งแรกที่ควรทำเมื่อพบว่าผู้ป่วยใส่ ETT มี sudden desaturation คืออะไร?</p>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q5',false)">สั่ง CXR stat</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q5',false)">เพิ่ม FiO₂ แล้วรอดูอาการ</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q5',true)">ให้ 100% O₂ + Call for Help + เริ่มประเมิน DOPE อย่างเป็นระบบ</div>
+      <div class="quiz-opt" onclick="checkAnswer(this,'q5',false)">Disconnect ventilator ทันที</div>
+      <div class="quiz-explain">✅ ลำดับแรก: 100% O₂ + เรียกช่วยเหลือ + ประเมิน DOPE อย่างเป็นระบบ — อย่ารอ CXR หรือแค่เพิ่ม FiO₂ โดยไม่หาสาเหตุ</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT TO EXPECT -->
+<section class="section" id="expect">
+  <div class="section-label green">🎭 Simulation</div>
+  <h2>สิ่งที่ควรรู้ก่อนเข้าห้อง Simulation</h2>
+
+  <div class="accordion">
+    <div class="acc-item">
+      <div class="acc-header" onclick="this.parentElement.classList.toggle('open')">🕐 ใช้เวลาเท่าไหร่?</div>
+      <div class="acc-body"><div class="acc-body-inner">ทั้งหมดประมาณ 50 นาที: Setup 10 นาที, Simulation 15 นาที, Debriefing 25 นาที</div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="this.parentElement.classList.toggle('open')">🧑‍⚕️ บทบาทของผู้เรียนคืออะไร?</div>
+      <div class="acc-body"><div class="acc-body-inner">คุณจะรับบทเป็นพยาบาล (primary nurse / secondary nurse) ที่ดูแลผู้ป่วยใส่ ETT ที่มีปัญหา desaturation — สามารถโทรเรียก RT และแพทย์ได้ผ่าน facilitator</div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="this.parentElement.classList.toggle('open')">🤖 ต้องทำหัตถการขั้นสูงไหม?</div>
+      <div class="acc-body"><div class="acc-body-inner">ไม่ — ไม่คาดหวังให้ intubation ด้วยตนเอง เน้นที่การ recognize ปัญหา, ดูแลเบื้องต้น (suction, BVM, monitoring), และ escalate อย่างเหมาะสม</div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="this.parentElement.classList.toggle('open')">📊 จะถูกประเมินอย่างไร?</div>
+      <div class="acc-body"><div class="acc-body-inner">เป็น Formative assessment — เน้นการเรียนรู้ ไม่ใช่การสอบผ่าน/ไม่ผ่าน Debriefing จะใช้ PEARLS framework เพื่อเรียนรู้จากประสบการณ์</div></div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="this.parentElement.classList.toggle('open')">🔑 กุญแจสำคัญสู่ความสำเร็จ?</div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <strong>1)</strong> คิดเป็นระบบด้วย DOPE — อย่าเดาสุ่ม<br>
+        <strong>2)</strong> Reassess หลังทุก intervention<br>
+        <strong>3)</strong> Call for help เร็ว — อย่ารอ<br>
+        <strong>4)</strong> สื่อสารด้วย SBAR ชัดเจน<br>
+        <strong>5)</strong> ETT care ไม่ใช่แค่ suction
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="section-label teal">📌 สรุป</div>
+  <h2>Key Takeaways</h2>
+  <div class="card accent-top accent-teal">
+    <h3>🧠 จำไว้ 5 ข้อ ก่อนเข้าห้อง Sim</h3>
+    <ol>
+      <li><strong>DOPE</strong> = Displacement, Obstruction, Pneumothorax, Equipment — ใช้อย่างเป็นระบบเมื่อผู้ป่วย ETT desaturate</li>
+      <li><strong>ETT care</strong> = depth + fixation + cuff + oral hygiene + positioning + suction readiness — ไม่ใช่แค่ suction อย่างเดียว</li>
+      <li><strong>Ventilator alarms</strong> บอกเบาะแส — High PIP → Obstruction/Pneumothorax, Low VT → Displacement/Equipment</li>
+      <li><strong>Call for help EARLY</strong> — อย่ารอจน SpO₂ วิกฤต แล้วค่อยเรียก</li>
+      <li><strong>Reassess</strong> หลังทุก intervention — อย่าสรุปว่าแก้ได้แล้วโดยไม่ตรวจซ้ำ</li>
+    </ol>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <p><strong>BDMS Simulation Center</strong> — Pre-Class E-Book 2025</p>
+  <p>DOPE Approach to Hypoxemia in Intubated Patients</p>
+  <p style="margin-top:6px">Bangkok Dusit Medical Services — For Educational Use Only</p>
+</div>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+});
+
+// Quiz
+function checkAnswer(el,qid,correct){
+  const box=document.getElementById(qid);
+  const opts=box.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>{o.classList.add('disabled')});
+  if(correct){
+    el.classList.add('correct');
+  }else{
+    el.classList.add('wrong');
+    opts.forEach(o=>{if(!o.classList.contains('wrong')){}});
+    // find correct
+    // just mark selected wrong
+  }
+  box.querySelector('.quiz-explain').style.display='block';
+}
+</script>
+</body>
+</html>
